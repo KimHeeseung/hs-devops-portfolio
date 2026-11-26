@@ -195,14 +195,14 @@ export default function Portfolio() {
     {
       id: "bigdata",
       title: "대용량 데이터 추출·집계 화면 및 엑셀 다운로드",
-      subtitle: "1억+ 데이터 집계 · 쿼리 튜닝 · Apache POI",
+      subtitle: "운영 데이터 집계 · 쿼리 개선 · Apache POI",
       impact: [
-        "1억 건 이상의 키오스크 데이터를 조건 검색·집계할 수 있는 관리 화면 제공",
+        "키오스크 데이터를 조건 검색·집계할 수 있는 관리 화면 제공",
         "대용량 데이터 엑셀 다운로드 기능으로 운영/분석 업무 효율 상승",
       ],
       stack: ["Java", "Spring Boot", "MySQL/MariaDB", "MyBatis", "Apache POI"],
       responsibilities: [
-        "조건별 집계 쿼리 설계 및 인덱스/파티셔닝을 통한 성능 최적화",
+        "조건별 집계 쿼리 설계 및 인덱스 검토·SQL 개선",
         "Apache POI 기반 대용량 엑셀 다운로드 기능 구현",
         "RESTful API로 데이터를 외부 시스템에서도 활용 가능하도록 설계",
       ],
