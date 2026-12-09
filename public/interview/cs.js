@@ -176,14 +176,14 @@ const csQuestions=[
     "DB가 중단한 트랜잭션을 확인하고 전체 작업을 제한적으로 재시도합니다. 재시도에 따른 중복 처리도 방지해야 합니다."
   ],
   [
-    "OSI 7계층을 설명해주세요.",
+    "OSI 1~7계층 · 계층별 역할과 예시",
     "2023.09.04 · p9",
     9,
-    "네트워크 통신을 역할별로 나눈 참조 모델입니다. 1 물리: 신호 전송, 2 데이터링크: 같은 링크의 프레임 전달, 3 네트워크: IP 주소와 경로 선택, 4 전송: TCP·UDP의 종단 간 전달, 5 세션: 대화 연결 관리, 6 표현: 데이터 형식 변환·암호화, 7 응용: HTTP·DNS 같은 서비스입니다.",
+    "1계층 · 물리 계층 (Physical)\n비트를 전기·빛·무선 신호로 전달합니다.\n예: 케이블, 광섬유, 리피터, 허브. → 신호를 보내는 단계\n\n2계층 · 데이터링크 계층 (Data Link)\n같은 링크에서 프레임을 전달하며 MAC 주소와 오류 검출 등을 다룹니다.\n예: Ethernet, 일반적인 L2 스위치. → 같은 네트워크 구간에서 전달\n\n3계층 · 네트워크 계층 (Network)\nIP 주소를 사용해 다른 네트워크까지 패킷의 경로를 선택하고 전달합니다.\n예: IP, 라우터. → 목적지까지 길 찾기\n\n4계층 · 전송 계층 (Transport)\n포트 번호로 애플리케이션을 구분하고 종단 간 데이터를 전달합니다. TCP는 순서·재전송 등을 제공하고 UDP는 자체 보장하지 않습니다.\n예: TCP, UDP. → 어느 프로그램에 어떻게 전달할지\n\n5계층 · 세션 계층 (Session)\n애플리케이션 간 대화의 시작·유지·종료와 동기화를 다룹니다.\n예: 통신 대화의 연결 관리와 복구 지점 관리라는 역할. → 대화 흐름 관리\n웹 로그인 세션과 정확히 같은 개념은 아닙니다.\n\n6계층 · 표현 계층 (Presentation)\n데이터를 서로 이해할 수 있는 형식으로 표현·변환하고 암호화·압축 등을 다룹니다.\n예: 문자 인코딩 변환, 데이터 직렬화·압축이라는 역할. → 데이터 형식 맞추기\n\n7계층 · 응용 계층 (Application)\n애플리케이션이 네트워크 서비스를 이용하는 규칙을 제공합니다.\n예: HTTP, DNS, SMTP. → 웹 요청·이름 조회·메일 전송\n\n면접용 한 줄\n“OSI는 통신을 물리·데이터링크·네트워크·전송·세션·표현·응용의 7단계로 나눈 참조 모델입니다.”\n\n암기: 물 → 데 → 네 → 전 → 세 → 표 → 응\n실제 TCP/IP 구현에서는 특히 5~7계층 기능이 응용 영역에 함께 구현되기도 합니다. 장비·기술도 여러 계층의 기능을 수행할 수 있습니다.",
     "TCP·IP·HTTP는 각각 몇 계층인가요?",
     "TCP는 4계층, IP는 3계층, HTTP는 7계층입니다. 실제 인터넷 구현은 OSI와 정확히 일대일로 나뉘지는 않습니다."
   ]
 ];
 const jpReviewUrl=p=>'https://www.jobplanet.co.kr/companies/82997/interviews/다날?page='+p+'&occupation_id=11600';
-function csView(){return heading('LAST-DAY CS REVIEW','면접 전날 · 핵심 CS 23개','DB·네트워크 먼저 → Java·Spring 기본 개념 → OSI 7계층. 답변은 20~30초로 말해보세요.')+`<div class="notice">2026.12.09 잡플래닛 개발직 128건·26페이지 검토. 2026.12.09 기준 5년 이상 지난 후기만 근거로 한 질문 8개를 삭제했습니다. 최근 후기 주제 13개와 기본 개념 예상 10개로 구성했습니다. 날짜는 후기 작성일이며 면접일과 다를 수 있습니다. 동일 IT기술팀·현재 시험 기출로 확정할 수 없습니다. 답변과 꼬리질문은 직접 작성했습니다.</div><section class="card"><h3>시간이 없다면 이 순서</h3><p>DB·트랜잭션 → 네트워크·로그인 → Java·운영. 정의 한 문장, 차이 또는 예시 한 문장으로 답하세요.</p><a href="#practice">짧은 실전 연습 8개 풀기 →</a></section>${csQuestions.map(([q,source,page,a,fq,fa],i)=>`<article class="card qcard"><span class="tag green">${page ? "후기 주제 · " : ""}${esc(source)}</span><h3>${i+1}. ${esc(q)}</h3><p>${esc(a)}</p><details class="solution"><summary>꼬리질문 · ${esc(fq)}</summary><p>${esc(fa)}</p></details>${page ? `<a href="${jpReviewUrl(page)}" target="_blank" rel="noopener noreferrer">후기 출처</a>` : `<small>직무 대비 예상 질문 · 실제 기출로 확인되지 않음</small>`}</article>`).join('')}`;}
+function csView(){return heading('LAST-DAY CS REVIEW','면접 전날 · 핵심 CS 23개','DB·네트워크 먼저 → Java·Spring 기본 개념 → OSI 7계층. 답변은 20~30초로 말해보세요.')+`<div class="notice">2026.12.09 잡플래닛 개발직 128건·26페이지 검토. 2026.12.09 기준 5년 이상 지난 후기만 근거로 한 질문 8개를 삭제했습니다. 최근 후기 주제 13개와 기본 개념 예상 10개로 구성했습니다. 날짜는 후기 작성일이며 면접일과 다를 수 있습니다. 동일 IT기술팀·현재 시험 기출로 확정할 수 없습니다. 답변과 꼬리질문은 직접 작성했습니다.</div><section class="card"><h3>시간이 없다면 이 순서</h3><p>DB·트랜잭션 → 네트워크·로그인 → Java·운영. 정의 한 문장, 차이 또는 예시 한 문장으로 답하세요.</p><a href="#practice">짧은 실전 연습 8개 풀기 →</a></section>${csQuestions.map(([q,source,page,a,fq,fa],i)=>`<article class="card qcard"><span class="tag green">${page ? "후기 주제 · " : ""}${esc(source)}</span><h3>${i+1}. ${esc(q)}</h3><p style="white-space:pre-line">${esc(a)}</p><details class="solution"><summary>꼬리질문 · ${esc(fq)}</summary><p>${esc(fa)}</p></details>${page ? `<a href="${jpReviewUrl(page)}" target="_blank" rel="noopener noreferrer">후기 출처</a>` : `<small>직무 대비 예상 질문 · 실제 기출로 확인되지 않음</small>`}</article>`).join('')}`;}
 
