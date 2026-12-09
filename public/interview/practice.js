@@ -197,4 +197,66 @@ if (영향 행 수 == 1) {
   ROLLBACK; // 신규 지급 없음. 기존 상태 확인 후 응답
 }
 memberId는 검증된 reward의 소유자로 결정합니다. 동일 연결·트랜잭션 사용.`,'원본에서는 두 요청 모두 SELECT를 통과할 수 있습니다. 조건부 상태 변경에 성공한 요청만 지급하고 상태와 잔액을 함께 커밋합니다. 실패 시 상태 변경도 롤백해야 합니다.');
-function practiceView(){return heading('WRITTEN TEST PRACTICE','직접 풀어보는 사전테스트 20제','Java 출력·구현 10문제 · SQL 작성·디버깅 7문제 · 실행 추적·Spring·로직 수정 3문제')+`<div class="notice">모두 직접 구성한 연습 문제입니다. 다날의 실제 15분 지류시험 문항은 확인되지 않았습니다. 코드 조각은 필요한 import와 클래스 문맥을 가정하며, SQL은 MySQL 8.0 기준입니다. 입력한 풀이는 브라우저에 저장됩니다. 자동 실행·채점은 하지 않습니다.</div><p class="muted">15분 연습 예시: 1·11·17번 / 5·15·19번. 각 묶음은 자체 구성입니다.</p>${practiceProblems.map((p,i)=>`<article class="card"><span class="tag">${i+1} / 20 · ${esc(p.type)}</span><h2 style="margin-top:14px">${esc(p.title)}</h2><pre>${esc(p.prompt)}</pre><h4>내 풀이</h4>${note('written-v2-'+i,'출력 결과, SQL 또는 수정 코드를 먼저 적어보세요.')}<details class="solution"><summary>정답과 해설 보기</summary><h4>정답 / 가능한 풀이</h4><pre>${esc(p.answer)}</pre><h4>해설 · 확인할 포인트</h4><p>${esc(p.explain)}</p></details></article>`).join('')}${refs(['java','mysql','spring'])}`;}
+function practiceFullView(){return heading('WRITTEN TEST PRACTICE','직접 풀어보는 사전테스트 20제','Java 출력·구현 10문제 · SQL 작성·디버깅 7문제 · 실행 추적·Spring·로직 수정 3문제')+`<div class="notice">모두 직접 구성한 연습 문제입니다. 다날의 실제 15분 지류시험 문항은 확인되지 않았습니다. 코드 조각은 필요한 import와 클래스 문맥을 가정하며, SQL은 MySQL 8.0 기준입니다. 입력한 풀이는 브라우저에 저장됩니다. 자동 실행·채점은 하지 않습니다.</div><p class="muted">15분 연습 예시: 1·11·17번 / 5·15·19번. 각 묶음은 자체 구성입니다.</p>${practiceProblems.map((p,i)=>`<article class="card"><span class="tag">${i+1} / 20 · ${esc(p.type)}</span><h2 style="margin-top:14px">${esc(p.title)}</h2><pre>${esc(p.prompt)}</pre><h4>내 풀이</h4>${note('written-v2-'+i,'출력 결과, SQL 또는 수정 코드를 먼저 적어보세요.')}<details class="solution"><summary>정답과 해설 보기</summary><h4>정답 / 가능한 풀이</h4><pre>${esc(p.answer)}</pre><h4>해설 · 확인할 포인트</h4><p>${esc(p.explain)}</p></details></article>`).join('')}${refs(['java','mysql','spring'])}`;}
+
+
+const quickProblems=[
+  [
+    "회원별 결제 합계",
+    "SQL",
+    "orders(member_id, amount, status)\nPAID 주문의 회원별 합계가 10000 이상인 회원을 조회하세요.",
+    "SELECT member_id, SUM(amount) AS total\nFROM orders\nWHERE status = 'PAID'\nGROUP BY member_id\nHAVING SUM(amount) >= 10000;",
+    "WHERE는 행 필터, HAVING은 집계 결과 필터입니다."
+  ],
+  [
+    "주문 없는 회원도 조회",
+    "SQL",
+    "members(id), orders(id, member_id)\n주문이 없는 회원도 포함해 회원별 주문 수를 구하세요.",
+    "SELECT m.id, COUNT(o.id) AS cnt\nFROM members m\nLEFT JOIN orders o ON o.member_id = m.id\nGROUP BY m.id;",
+    "COUNT(*)는 주문 없는 회원도 1로 셀 수 있으므로 오른쪽 PK를 셉니다."
+  ],
+  [
+    "잔액 부족 방지",
+    "DB",
+    "wallet(id, balance), InnoDB.\nid=1의 잔액이 10000일 때 7000 차감 요청 2개가 동시에 옵니다.\n잔액이 음수가 되지 않는 UPDATE를 쓰세요.",
+    "UPDATE wallet\nSET balance = balance - 7000\nWHERE id = 1 AND balance >= 7000;\n\n영향받은 행이 1이면 성공, 0이면 차감되지 않음.",
+    "같은 행 갱신을 DB가 직렬화합니다. 두 요청이 각각 커밋하면 한 번만 차감되어 3000이 남습니다."
+  ],
+  [
+    "롤백 전 값 읽기",
+    "DB",
+    "A가 잔액을 바꾸고 아직 커밋하지 않았습니다.\nB가 바뀐 값을 읽었는데 A가 롤백했습니다.\n어떤 현상이며 어떤 수준부터 방지하나요?",
+    "Dirty Read입니다.\nREAD COMMITTED 이상에서 방지합니다.",
+    "READ UNCOMMITTED는 커밋되지 않은 변경을 읽을 수 있습니다."
+  ],
+  [
+    "결제 타임아웃",
+    "상황",
+    "결제 요청 후 응답이 끊겼습니다.\n새 거래번호로 바로 다시 요청해도 될까요?",
+    "바로 재요청하지 않습니다.\n기존 거래번호로 결과를 조회하고,\n상대 API의 멱등성 계약에 맞춰 재시도합니다.",
+    "상대 서버에서는 결제가 끝났을 수 있습니다. 타임아웃은 최종 실패 확정이 아닙니다."
+  ],
+  [
+    "문자열 비교",
+    "Java",
+    "String a = new String(\"pay\");\nString b = \"pay\";\nSystem.out.println(a == b);\nSystem.out.println(a.equals(b));",
+    "false\ntrue",
+    "==는 참조 동일성, String.equals는 문자열 내용 비교입니다."
+  ],
+  [
+    "RAM을 쉽게 설명하기",
+    "개념 설명",
+    "컴퓨터를 모르는 사람에게 RAM을 한두 문장으로 설명하세요.",
+    "RAM은 컴퓨터가 지금 작업할 자료를 펼쳐두는 책상과 같습니다.\n보통 전원을 끄면 내용이 사라지고, SSD는 자료를 보관하는 서랍에 가깝습니다.",
+    "2018년 작성 후기의 쉬운 RAM 설명 주제를 재구성했습니다. 현재 시험 기출이라는 뜻은 아닙니다."
+  ],
+  [
+    "두 요청의 중복 지급",
+    "상황",
+    "두 요청이 동시에 PENDING 상태를 읽고 각각 포인트를 지급합니다.\n어떻게 고칠까요?",
+    "한 트랜잭션에서\nUPDATE reward SET status='DONE'\nWHERE id=:id AND status='PENDING';\n\n영향받은 행이 1인 요청만 포인트를 지급합니다.\n상태 변경과 포인트 지급을 함께 커밋하거나 롤백합니다.",
+    "단순 SELECT 확인 뒤 UPDATE하면 두 요청 모두 통과할 수 있습니다. 고유 거래키도 함께 검토합니다."
+  ]
+];
+function practiceView(){return heading('QUICK PRACTICE','짧게 풀어보는 핵심 8문제','SQL 3개 → 개념·상황 5개. 먼저 풀고 정답을 펼쳐보세요.')+`<div class="notice">잡플래닛 개발직 후기에서 SQL·DB·필기시험 주제를 확인하고 직접 만든 연습입니다. 실제 시험지를 복원한 것이 아닙니다. SQL은 MySQL 8.0 기준입니다.</div>${quickProblems.map(([title,type,prompt,answer,why],i)=>`<article class="card"><span class="tag">${i+1} / 8 · ${esc(type)}</span><h2>${esc(title)}</h2><pre>${esc(prompt)}</pre>${note('quick-dec9-'+i,'짧게 답을 적어보세요.')}<details class="solution"><summary>정답과 해설 보기</summary><pre>${esc(answer)}</pre><p>${esc(why)}</p></details></article>`).join('')}<a href="#practice-full">기존 심화 연습 20문제 보기 →</a>`;}
+
